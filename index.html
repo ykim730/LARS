@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프로토타입으로 이동 중...</title>
+  <style>
+    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; text-align: center; background: #f9fafb; color: #111; }
+    .btn { margin-top: 16px; padding: 12px 24px; background: #0d99ff; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+    p { font-size: 14px; color: #666; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <p>화면이 자동으로 열리지 않으면<br>아래 버튼을 눌러 크롬(Chrome)으로 열어주세요.</p>
+  <a id="fallback-btn" class="btn" href="#">프로토타입 열기</a>
+
+  <script>
+    // https:// 를 제외한 Figma 프로토타입 주소를 입력하세요
+    const TARGET_URL = "https://www.figma.com/make/7JQAORqVyLVYjrUHsPI5CZ/Laboratory-Safety-Platform?p=f&t=bvQYwYJsSNygVMkG-0&hide-ui=1";
+    const ua = navigator.userAgent;
+    const isAndroid = /Android/i.test(ua);
+    // 삼성 인터넷 또는 카카오톡/네이버/인스타 등 인앱 브라우저 감지
+    const isBlockedBrowser = /SamsungBrowser|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line/i.test(ua);
+
+    const intentUrl = `intent://${TARGET_URL}#Intent;scheme=https;package=com.android.chrome;end`;
+    const normalUrl = `https://${TARGET_URL}`;
+
+    const btn = document.getElementById("fallback-btn");
+
+    if (isAndroid && isBlockedBrowser) {
+      btn.href = intentUrl;
+      location.href = intentUrl;
+    } else {
+      btn.href = normalUrl;
+      location.replace(normalUrl);
+    }
+  </script>
+</body>
+</html>
